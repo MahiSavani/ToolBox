@@ -186,6 +186,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .filter-chip span { display: grid; min-width: 17px; height: 17px; place-items: center; border-radius: 6px; color: var(--purple); background: #ebe6ff; font-size: 9px; }
 :root[data-theme='dark'] .filter-chip span { background: #342d4c; }
 .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.tool-card-link { display: block; min-width: 0; color: inherit; text-decoration: none; }
 .tool-card { position: relative; display: flex; align-items: flex-start; gap: 13px; min-height: 131px; padding: 17px 16px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-card); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
 .tool-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--purple) 35%, var(--line)); box-shadow: var(--shadow-hover); }
 .tool-icon { display: grid; flex: 0 0 auto; width: 39px; height: 39px; place-items: center; border-radius: 12px; }

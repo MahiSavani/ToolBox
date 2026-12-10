@@ -1,6 +1,17 @@
 # ToolBox
 
-ToolBox is a responsive homepage for a collection of free everyday online tools. The current phase includes the landing page, searchable and filterable tool directory, category browsing, responsive navigation, persistent light/dark theme, FAQ, and footer. Tool-specific pages are added in later development phases.
+ToolBox is a responsive collection of free everyday online tools. It includes a searchable homepage and browser-based Countdown Timer, Stopwatch, Pomodoro Timer, Age Calculator, Percentage Calculator, and Word Counter.
+
+Tool routes:
+
+- `/tools/countdown-timer`
+- `/tools/stopwatch`
+- `/tools/pomodoro`
+- `/tools/age-calculator`
+- `/tools/percentage-calculator`
+- `/tools/word-counter`
+
+The timer tools and calculators run locally in the browser. Theme preference and Pomodoro session settings are stored in LocalStorage.
 
 ## Run locally
 

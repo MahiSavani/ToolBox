@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { useMemo, useRef, useState } from 'react'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import {
   ArrowDown,
   ArrowRight,
@@ -30,6 +30,13 @@ import {
   Zap,
 } from 'lucide-react'
 import { categories, tools } from './data/tools'
+import useThemePreference from './hooks/useThemePreference'
+import AgeCalculator from './tools/AgeCalculator'
+import CountdownTimer from './tools/CountdownTimer'
+import PercentageCalculator from './tools/PercentageCalculator'
+import PomodoroTimer from './tools/PomodoroTimer'
+import Stopwatch from './tools/Stopwatch'
+import WordCounter from './tools/WordCounter'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
@@ -46,6 +53,15 @@ const iconMap = {
   Code2,
   BookOpen,
   Image,
+}
+
+const availableToolRoutes = {
+  'countdown-timer': '/tools/countdown-timer',
+  'stopwatch': '/tools/stopwatch',
+  'pomodoro-timer': '/tools/pomodoro',
+  'age-calculator': '/tools/age-calculator',
+  'percentage-calculator': '/tools/percentage-calculator',
+  'word-counter': '/tools/word-counter',
 }
 
 function ToolIcon({ name, size = 21 }) {
@@ -117,7 +133,7 @@ function Header({ theme, onToggleTheme, searchRef }) {
 }
 
 function ToolCard({ tool }) {
-  return (
+  const content = (
     <article className="tool-card">
       <div className={`tool-icon ${tool.color}`}><ToolIcon name={tool.icon} /></div>
       <div className="tool-card-copy">
@@ -131,29 +147,18 @@ function ToolCard({ tool }) {
       <span className="tool-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
     </article>
   )
+
+  const route = availableToolRoutes[tool.slug]
+  return route
+    ? <Link className="tool-card-link" to={route} aria-label={`Open ${tool.name}`}>{content}</Link>
+    : content
 }
 
-function HomePage() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      return window.localStorage.getItem('toolbox-theme') === 'dark' ? 'dark' : 'light'
-    } catch {
-      return 'light'
-    }
-  })
+function HomePage({ theme, onToggleTheme }) {
   const [query, setQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All tools')
   const [showAllTools, setShowAllTools] = useState(false)
   const searchRef = useRef(null)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try {
-      window.localStorage.setItem('toolbox-theme', theme)
-    } catch {
-      // Theme still works for the current page when storage is unavailable.
-    }
-  }, [theme])
 
   const filteredTools = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -170,7 +175,6 @@ function HomePage() {
     ? filteredTools
     : tools.filter((tool) => tool.isPopular)
 
-  const toggleTheme = () => setTheme((current) => current === 'light' ? 'dark' : 'light')
   const browseTools = () => {
     setShowAllTools(true)
     setSelectedCategory('All tools')
@@ -185,7 +189,7 @@ function HomePage() {
 
   return (
     <div className="app-shell">
-      <Header theme={theme} onToggleTheme={toggleTheme} searchRef={searchRef} />
+      <Header theme={theme} onToggleTheme={onToggleTheme} searchRef={searchRef} />
       <main>
         <section className="hero-section" id="home">
           <div className="hero-glow hero-glow-one" />
@@ -456,10 +460,19 @@ function NotFound() {
 }
 
 function App() {
+  const { theme, toggleTheme } = useThemePreference()
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomePage theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/countdown-timer" element={<CountdownTimer theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/stopwatch" element={<Stopwatch theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/pomodoro" element={<PomodoroTimer theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/pomodoro-timer" element={<Navigate to="/tools/pomodoro" replace />} />
+        <Route path="/tools/age-calculator" element={<AgeCalculator theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/percentage-calculator" element={<PercentageCalculator theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/word-counter" element={<WordCounter theme={theme} onToggleTheme={toggleTheme} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
