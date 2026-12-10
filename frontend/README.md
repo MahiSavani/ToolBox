@@ -23,7 +23,7 @@ All tools run locally in the browser. Theme preference and Pomodoro session sett
 
 The site updates canonical, description, keyword, Open Graph, and Twitter metadata for each route. The build also generates `dist/robots.txt` and `dist/sitemap.xml`, listing the homepage and implemented tool routes. The `/tools/pomodoro-timer` compatibility redirect and unknown routes are excluded from the sitemap. `vercel.json` rewrites tool routes to the SPA entry point so direct visits and refreshes work.
 
-Set `VITE_SITE_URL` to the canonical production origin (scheme and host only) in the Vercel Production environment before deploying. For the current deployment, use `https://tool-qvqjapaft-mahi-df39.vercel.app`; if you configure a custom domain, use that domain instead. The same value can be set in `frontend/.env` for a local production build.
+Set `VITE_SITE_URL` to the canonical production origin (scheme and host only) in the Vercel Production environment before deploying. For the current deployment, use `https://toolbox-free-online.vercel.app`. The same value can be set in `frontend/.env` for a local production build.
 
 ## Run locally
 

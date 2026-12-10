@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = 'https://tool-qvqjapaft-mahi-df39.vercel.app'
+export const DEFAULT_SITE_URL = 'https://toolbox-free-online.vercel.app'
 
 export function normalizeSiteUrl(value, fallback = DEFAULT_SITE_URL) {
   const parsedUrl = new URL(value?.trim() || fallback)
