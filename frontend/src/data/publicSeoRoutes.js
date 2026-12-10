@@ -1,0 +1,15 @@
+export const publicSeoRoutes = [
+  '/',
+  '/tools/countdown-timer',
+  '/tools/stopwatch',
+  '/tools/pomodoro',
+  '/tools/age-calculator',
+  '/tools/percentage-calculator',
+  '/tools/word-counter',
+  '/tools/date-difference',
+  '/tools/discount-calculator',
+  '/tools/case-converter',
+  '/tools/remove-extra-spaces',
+  '/tools/random-number-generator',
+  '/tools/random-name-picker',
+]

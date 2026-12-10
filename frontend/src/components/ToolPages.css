@@ -251,6 +251,9 @@
   font-size: 10px;
 }
 
+.tool-page-footer a { color: var(--purple); font-weight: 650; }
+.tool-page-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 .tool-form { display: grid; gap: 18px; }
 .tool-field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .tool-field { display: grid; gap: 7px; }

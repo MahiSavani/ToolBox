@@ -1,6 +1,6 @@
 # ToolBox
 
-ToolBox is a responsive collection of free everyday online tools. It includes a searchable homepage and browser-based Countdown Timer, Stopwatch, Pomodoro Timer, Age Calculator, Percentage Calculator, and Word Counter.
+ToolBox is a responsive collection of 12 free, browser-based tools. The homepage supports search and category filtering, and the site includes a light/dark theme and direct routes for every implemented tool.
 
 Tool routes:
 
@@ -18,6 +18,12 @@ Tool routes:
 - `/tools/random-name-picker`
 
 All tools run locally in the browser. Theme preference and Pomodoro session settings are stored in LocalStorage.
+
+## SEO and production URL
+
+The site updates canonical, description, keyword, Open Graph, and Twitter metadata for each route. The build also generates `dist/robots.txt` and `dist/sitemap.xml`, listing the homepage and implemented tool routes. The `/tools/pomodoro-timer` compatibility redirect and unknown routes are excluded from the sitemap.
+
+Set `VITE_SITE_URL` to the canonical production origin (scheme and host only) in `frontend/.env` or your deployment environment before building. The default is `https://toolbox.tools`; change it if your production domain differs.
 
 ## Run locally
 

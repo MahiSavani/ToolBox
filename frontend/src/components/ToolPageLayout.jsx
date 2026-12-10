@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, Home, Moon, ShieldCheck, Sun, WandSparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, Home, Mail, Moon, ShieldCheck, Sun, WandSparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import PageMetadata from './PageMetadata'
 import './ToolPages.css'
 
 const currentYear = new Date().getFullYear()
@@ -18,21 +18,13 @@ export default function ToolPageLayout({
   faqs,
   relatedTools,
 }) {
-  useEffect(() => {
-    const descriptionMeta = document.querySelector('meta[name="description"]')
-    const previousTitle = document.title
-    const previousDescription = descriptionMeta?.content
-    document.title = `${title} | ToolBox - Free Online Tools`
-    if (descriptionMeta) descriptionMeta.content = description
-
-    return () => {
-      document.title = previousTitle
-      if (descriptionMeta && previousDescription !== undefined) descriptionMeta.content = previousDescription
-    }
-  }, [description, title])
-
   return (
     <div className="tool-site">
+      <PageMetadata
+        title={`${title} | ToolBox - Free Online Tools`}
+        description={description}
+        keywords={[title, `${title} online`, category, `${category.toLowerCase()} tools`]}
+      />
       <header className="tool-header">
         <div className="tool-header-inner">
           <Link className="brand tool-brand" to="/" aria-label="ToolBox home">
@@ -41,7 +33,8 @@ export default function ToolPageLayout({
           </Link>
           <nav className="tool-header-nav" aria-label="Tool navigation">
             <Link to="/"><Home size={16} /> Home</Link>
-            <Link to="/#tools"><ArrowLeft size={15} /> All tools</Link>
+            <Link to="/#tools"><ArrowLeft size={15} /> Tools</Link>
+            <Link to="/#contact"><Mail size={15} /> Contact</Link>
             <button
               className="icon-button theme-toggle"
               type="button"
@@ -127,6 +120,7 @@ export default function ToolPageLayout({
 
       <footer className="tool-page-footer">
         <span>© {currentYear} ToolBox</span>
+        <Link to="/#contact">Contact</Link>
         <span>Your everyday tools, all in one place.</span>
       </footer>
     </div>

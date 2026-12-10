@@ -1,21 +1,14 @@
-import { useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   AtSign,
-  BookOpen,
   CalendarDays,
-  Check,
   ChevronDown,
   Clock3,
-  Code2,
-  FileImage,
-  FileText,
-  GraduationCap,
   Heart,
-  Image,
   Menu,
   Moon,
   Search,
@@ -30,35 +23,34 @@ import {
   Zap,
 } from 'lucide-react'
 import { categories, tools } from './data/tools'
+import PageMetadata from './components/PageMetadata'
 import useThemePreference from './hooks/useThemePreference'
-import AgeCalculator from './tools/AgeCalculator'
-import CaseConverter from './tools/CaseConverter'
-import CountdownTimer from './tools/CountdownTimer'
-import DateDifferenceCalculator from './tools/DateDifferenceCalculator'
-import DiscountCalculator from './tools/DiscountCalculator'
-import PercentageCalculator from './tools/PercentageCalculator'
-import PomodoroTimer from './tools/PomodoroTimer'
-import RandomNamePicker from './tools/RandomNamePicker'
-import RandomNumberGenerator from './tools/RandomNumberGenerator'
-import RemoveExtraSpaces from './tools/RemoveExtraSpaces'
-import Stopwatch from './tools/Stopwatch'
-import WordCounter from './tools/WordCounter'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
+const AgeCalculator = lazy(() => import('./tools/AgeCalculator'))
+const CaseConverter = lazy(() => import('./tools/CaseConverter'))
+const CountdownTimer = lazy(() => import('./tools/CountdownTimer'))
+const DateDifferenceCalculator = lazy(() => import('./tools/DateDifferenceCalculator'))
+const DiscountCalculator = lazy(() => import('./tools/DiscountCalculator'))
+const PercentageCalculator = lazy(() => import('./tools/PercentageCalculator'))
+const PomodoroTimer = lazy(() => import('./tools/PomodoroTimer'))
+const RandomNamePicker = lazy(() => import('./tools/RandomNamePicker'))
+const RandomNumberGenerator = lazy(() => import('./tools/RandomNumberGenerator'))
+const RemoveExtraSpaces = lazy(() => import('./tools/RemoveExtraSpaces'))
+const Stopwatch = lazy(() => import('./tools/Stopwatch'))
+const WordCounter = lazy(() => import('./tools/WordCounter'))
+
+const homepageDescription = 'Use free online calculators, timers, text tools, and random generators for everyday tasks. No account needed; your data stays in your browser.'
+const homepageKeywords = ['free online tools', 'online calculators', 'online timers', 'text tools', 'random generators']
+const homepageSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ToolBox' }
 
 const iconMap = {
   Timer,
   Clock3,
-  GraduationCap,
   Type,
-  FileImage,
-  FileText,
   CalendarDays,
   WandSparkles,
-  Code2,
-  BookOpen,
-  Image,
   Users,
 }
 
@@ -82,7 +74,7 @@ function ToolIcon({ name, size = 21 }) {
   return <Icon size={size} strokeWidth={1.8} aria-hidden="true" />
 }
 
-function Header({ theme, onToggleTheme, searchRef }) {
+function Header({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
@@ -107,9 +99,7 @@ function Header({ theme, onToggleTheme, searchRef }) {
 
         <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           <a className="nav-link active" href="#home" onClick={closeMenu}>Home</a>
-          <a className="nav-link" href="#tools" onClick={closeMenu}>All tools</a>
-          <a className="nav-link" href="#categories" onClick={closeMenu}>Categories</a>
-          <a className="nav-link" href="#about" onClick={closeMenu}>About</a>
+          <a className="nav-link" href="#tools" onClick={closeMenu}>Tools</a>
           <a className="nav-link" href="#contact" onClick={closeMenu}>Contact</a>
           <div className="mobile-nav-actions">
             <button
@@ -119,9 +109,6 @@ function Header({ theme, onToggleTheme, searchRef }) {
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             >
               {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-            </button>
-            <button className="button button-primary mobile-search" type="button" onClick={() => { closeMenu(); searchRef.current?.focus() }}>
-              <Search size={16} /> Find a tool
             </button>
           </div>
         </nav>
@@ -135,9 +122,6 @@ function Header({ theme, onToggleTheme, searchRef }) {
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-          <button className="button button-primary header-cta" type="button" onClick={() => searchRef.current?.focus()}>
-            Find a tool <ArrowRight size={16} />
           </button>
         </div>
       </div>
@@ -162,9 +146,8 @@ function ToolCard({ tool }) {
   )
 
   const route = availableToolRoutes[tool.slug]
-  return route
-    ? <Link className="tool-card-link" to={route} aria-label={`Open ${tool.name}`}>{content}</Link>
-    : content
+  if (!route) return null
+  return <Link className="tool-card-link" to={route} aria-label={`Open ${tool.name}`}>{content}</Link>
 }
 
 function HomePage({ theme, onToggleTheme }) {
@@ -202,17 +185,21 @@ function HomePage({ theme, onToggleTheme }) {
 
   return (
     <div className="app-shell">
-      <Header theme={theme} onToggleTheme={onToggleTheme} searchRef={searchRef} />
+      <PageMetadata
+        title="Free Online Tools for Everyday Tasks | ToolBox"
+        description={homepageDescription}
+        keywords={homepageKeywords}
+        structuredData={homepageSchema}
+      />
+      <Header theme={theme} onToggleTheme={onToggleTheme} />
       <main>
         <section className="hero-section" id="home">
-          <div className="hero-glow hero-glow-one" />
-          <div className="hero-glow hero-glow-two" />
           <div className="hero-inner mx-auto w-full max-w-[1180px]">
             <div className="hero-copy">
-              <div className="eyebrow"><span className="eyebrow-dot" /> YOUR EVERYDAY TOOLS, ALL IN ONE PLACE</div>
-              <h1>All your everyday<br /><span>tools, in one place.</span></h1>
+              <div className="eyebrow"><span className="eyebrow-dot" /> FREE ONLINE TOOLS</div>
+              <h1>All your everyday <span>tools, in one place.</span></h1>
               <p className="hero-description">
-                Make everyday tasks feel effortless. Free, thoughtfully made tools for your work, study, and everything in between.
+                Free online calculators, timers, text tools, and random generators for everyday tasks. No account required.
               </p>
               <form className="search-form" role="search" onSubmit={(event) => {
                 event.preventDefault()
@@ -234,47 +221,11 @@ function HomePage({ theme, onToggleTheme }) {
                 />
                 <button className="search-submit" type="submit">Search <ArrowRight size={16} /></button>
               </form>
-              <div className="hero-footnote"><ShieldCheck size={15} /> Free to use <span /> No sign-up needed <span /> Your files stay yours</div>
               <button className="text-link hero-explore" type="button" onClick={browseTools}>
                 Explore all tools <ArrowDown size={16} />
               </button>
             </div>
-            <div className="hero-visual" aria-label="Preview of the ToolBox dashboard">
-              <div className="visual-orbit orbit-one" />
-              <div className="visual-orbit orbit-two" />
-              <div className="dashboard-card">
-                <div className="dashboard-top">
-                  <div className="window-dots"><i /><i /><i /></div>
-                  <span>YOUR TOOLKIT</span>
-                  <span className="dashboard-menu">•••</span>
-                </div>
-                <div className="dashboard-welcome">
-                  <div><small>YOUR DAY, MADE EASIER</small><h2>Make today count.</h2></div>
-                  <div className="welcome-spark"><Sparkles size={18} /></div>
-                </div>
-                <div className="mini-timer">
-                  <div className="timer-ring"><div><strong>25</strong><small>MIN</small></div></div>
-                  <div className="timer-info"><small>FOCUS SESSION</small><strong>Pomodoro timer</strong><span>Stay in your flow</span></div>
-                  <span className="preview-play" aria-hidden="true"><ArrowRight size={17} /></span>
-                </div>
-                <div className="dashboard-label">PICK UP WHERE YOU LEFT OFF</div>
-                <div className="mini-tool-row">
-                  <div className="mini-tool-icon violet"><Type size={16} /></div>
-                  <div><strong>Word counter</strong><span>Text tools</span></div>
-                  <span className="mini-tool-open"><ArrowUpRight size={15} /></span>
-                </div>
-                <div className="mini-tool-row">
-                  <div className="mini-tool-icon blue"><CalendarDays size={16} /></div>
-                  <div><strong>Age calculator</strong><span>Calculator tools</span></div>
-                  <span className="mini-tool-open"><ArrowUpRight size={15} /></span>
-                </div>
-              </div>
-              <div className="floating-bubble bubble-check"><Check size={16} /></div>
-              <div className="floating-bubble bubble-zap"><Zap size={18} fill="currentColor" /></div>
-              <div className="visual-caption">A little more done, every day.</div>
-            </div>
           </div>
-          <div className="hero-bottom-line" />
         </section>
 
         <section className="popular-section section-pad" id="tools">
@@ -283,7 +234,7 @@ function HomePage({ theme, onToggleTheme }) {
               <div>
                 <div className="section-kicker"><span /> THE TOOLBOX</div>
                 <h2>{isBrowsing ? 'Find your next handy tool' : 'Popular tools, ready when you are'}</h2>
-                <p>{isBrowsing ? 'Search or browse the collection to find exactly what you need.' : 'The little helpers people reach for again and again.'}</p>
+                <p>{isBrowsing ? 'Search or browse the collection to find what you need.' : 'Straightforward tools for common everyday tasks.'}</p>
               </div>
               {!isBrowsing && <button className="text-link section-action" type="button" onClick={browseTools}>Browse all tools <ArrowRight size={16} /></button>}
             </div>
@@ -327,7 +278,6 @@ function HomePage({ theme, onToggleTheme }) {
                 <h2>Browse by category</h2>
                 <p>Start with what you need. We’ll take it from there.</p>
               </div>
-              <button className="text-link section-action" type="button" onClick={browseTools}>See every tool <ArrowRight size={16} /></button>
             </div>
             <div className="categories-grid">
               {categories.map((category) => (
@@ -345,9 +295,8 @@ function HomePage({ theme, onToggleTheme }) {
           <div className="section-container mx-auto w-full max-w-[1180px] recent-layout">
             <div className="recent-intro">
               <div className="section-kicker"><span /> FRESH FROM THE TOOLBOX</div>
-              <h2>A few new things to make life easier.</h2>
-              <p>We’re always adding thoughtful little helpers to your everyday toolkit.</p>
-              <button className="text-link" type="button" onClick={browseTools}>Explore the collection <ArrowRight size={16} /></button>
+              <h2>Recently added tools</h2>
+              <p>A quick look at the latest additions.</p>
             </div>
             <div className="recent-list">
               {tools.filter((tool) => tool.isNew).map((tool) => (
@@ -367,23 +316,18 @@ function HomePage({ theme, onToggleTheme }) {
             <div className="benefits-grid">
               <article className="benefit-card">
                 <span className="benefit-icon benefit-violet"><Zap size={21} /></span>
-                <h3>Ready in a click</h3>
-                <p>No accounts, downloads, or setup. Open a tool and get straight to it.</p>
+                <h3>No account needed</h3>
+                <p>Open a tool and use it right away. There is nothing to install.</p>
               </article>
               <article className="benefit-card">
                 <span className="benefit-icon benefit-blue"><ShieldCheck size={21} /></span>
-                <h3>Private by default</h3>
-                <p>Tools are designed to work in your browser. Your files stay on your device.</p>
+                <h3>Browser-based</h3>
+                <p>Calculations and text processing happen on your device.</p>
               </article>
               <article className="benefit-card">
                 <span className="benefit-icon benefit-peach"><Heart size={21} /></span>
-                <h3>Thoughtfully simple</h3>
-                <p>Clear, focused experiences that do one useful thing without the clutter.</p>
-              </article>
-              <article className="benefit-card">
-                <span className="benefit-icon benefit-green"><Users size={21} /></span>
-                <h3>Made for everyone</h3>
-                <p>Accessible and easy to use, wherever you are and whatever you’re working on.</p>
+                <h3>Simple to use</h3>
+                <p>Each page focuses on one task, with clear inputs and results.</p>
               </article>
             </div>
           </div>
@@ -393,8 +337,8 @@ function HomePage({ theme, onToggleTheme }) {
           <div className="section-container mx-auto w-full max-w-[1180px] faq-layout">
             <div className="faq-intro">
               <div className="section-kicker"><span /> GOOD TO KNOW</div>
-              <h2>A few things you might be wondering.</h2>
-              <p>Still have a question? <a href="mailto:hello@toolbox.tools">We’d love to hear from you.</a></p>
+              <h2>Frequently asked questions</h2>
+              <p>Still have a question? <a href="#contact">Get in touch.</a></p>
             </div>
             <div className="faq-list">
               <details className="faq-item">
@@ -406,27 +350,25 @@ function HomePage({ theme, onToggleTheme }) {
                 <p>No account is needed to use the tools. Just open the tool you need and get started.</p>
               </details>
               <details className="faq-item">
-                <summary>Are my files uploaded anywhere?<ChevronDown size={18} /></summary>
-                <p>File tools are designed to process files in your browser whenever possible. Your private files should not be uploaded without your consent.</p>
-              </details>
-              <details className="faq-item">
-                <summary>Can I suggest a tool?<ChevronDown size={18} /></summary>
-                <p>Absolutely. Send your idea to <a href="mailto:hello@toolbox.tools">hello@toolbox.tools</a> and tell us what would make it useful for you.</p>
+                <summary>What happens to the information I enter?<ChevronDown size={18} /></summary>
+                <p>The available tools run in your browser. Your input is not uploaded to a ToolBox server.</p>
               </details>
             </div>
           </div>
         </section>
 
-        <section className="cta-section">
-          <div className="cta-inner mx-auto w-full max-w-[1180px]">
-            <div className="cta-decoration cta-decoration-one" />
-            <div className="cta-decoration cta-decoration-two" />
-            <div className="cta-copy">
-              <span className="cta-eyebrow"><Sparkles size={14} /> YOUR NEXT FAVORITE TOOL IS HERE</span>
-              <h2>Make room for what matters.</h2>
-              <p>Leave the little tasks to us. Pick a tool and get back to your day.</p>
+        <section className="contact-section section-pad" id="contact">
+          <div className="section-container mx-auto w-full max-w-[1180px]">
+            <div className="contact-inner">
+              <div className="contact-copy">
+                <div className="section-kicker"><span /> CONTACT</div>
+                <h2>Have a question or suggestion?</h2>
+                <p>Send a note and tell us how ToolBox can be more useful.</p>
+              </div>
+              <a className="button button-primary" href="mailto:mahisavani29@gmail.com">
+                Email ToolBox <ArrowRight size={16} />
+              </a>
             </div>
-            <button className="button cta-button" type="button" onClick={browseTools}>Explore the toolbox <ArrowRight size={17} /></button>
           </div>
         </section>
       </main>
@@ -437,32 +379,43 @@ function HomePage({ theme, onToggleTheme }) {
 
 function Footer() {
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer">
       <div className="footer-main mx-auto w-full max-w-[1180px]">
         <div className="footer-brand">
           <a className="brand" href="#home" aria-label="ToolBox home">
             <span className="brand-mark"><WandSparkles size={19} strokeWidth={2.2} /></span>
             <span>toolbox<span className="brand-period">.</span></span>
           </a>
-          <p>Your everyday tools, all in one place.<br />A little more ease in every day.</p>
+          <p>Free browser-based tools for everyday tasks.</p>
         </div>
         <div className="footer-links">
-          <div><strong>Explore</strong><a href="#tools">All tools</a><a href="#categories">Categories</a><a href="#tools">Popular tools</a></div>
-          <div><strong>ToolBox</strong><a href="#about">About us</a><a href="#contact">Contact</a><a href="mailto:hello@toolbox.tools">Suggest a tool</a></div>
-          <div><strong>Say hello</strong><a href="mailto:hello@toolbox.tools"><AtSign size={15} /> hello@toolbox.tools</a><span className="footer-note">Made for everyday life.</span></div>
+          <div><strong>Explore</strong><a href="#tools">All tools</a><a href="#categories">Categories</a><a href="#about">Why ToolBox</a></div>
+          <div><strong>Contact</strong><a href="#contact">Contact us</a><a href="mailto:mahisavani29@gmail.com"><AtSign size={15} /> mahisavani29@gmail.com</a></div>
         </div>
       </div>
       <div className="footer-bottom mx-auto w-full max-w-[1180px]">
-        <span>© {currentYear} ToolBox. Made for your everyday.</span>
-        <span className="footer-built"><span /> Free tools, no fuss.</span>
+        <span>© {currentYear} ToolBox</span>
       </div>
     </footer>
+  )
+}
+
+function ToolRoute({ page: Page, theme, onToggleTheme }) {
+  return (
+    <Suspense fallback={<main className="route-loading" role="status">Loading tool...</main>}>
+      <Page theme={theme} onToggleTheme={onToggleTheme} />
+    </Suspense>
   )
 }
 
 function NotFound() {
   return (
     <main className="not-found-page">
+      <PageMetadata
+        title="Page Not Found | ToolBox"
+        description="This ToolBox page could not be found. Return to the homepage to browse available online tools."
+        robots="noindex,follow"
+      />
       <span className="not-found-mark"><WandSparkles size={24} /></span>
       <p className="section-kicker"><span /> LOST IN THE TOOLBOX?</p>
       <h1>This page is taking a little break.</h1>
@@ -479,19 +432,19 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/countdown-timer" element={<CountdownTimer theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/stopwatch" element={<Stopwatch theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/pomodoro" element={<PomodoroTimer theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/countdown-timer" element={<ToolRoute page={CountdownTimer} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/stopwatch" element={<ToolRoute page={Stopwatch} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/pomodoro" element={<ToolRoute page={PomodoroTimer} theme={theme} onToggleTheme={toggleTheme} />} />
         <Route path="/tools/pomodoro-timer" element={<Navigate to="/tools/pomodoro" replace />} />
-        <Route path="/tools/age-calculator" element={<AgeCalculator theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/percentage-calculator" element={<PercentageCalculator theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/word-counter" element={<WordCounter theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/date-difference" element={<DateDifferenceCalculator theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/discount-calculator" element={<DiscountCalculator theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/case-converter" element={<CaseConverter theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/remove-extra-spaces" element={<RemoveExtraSpaces theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/random-number-generator" element={<RandomNumberGenerator theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/tools/random-name-picker" element={<RandomNamePicker theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/age-calculator" element={<ToolRoute page={AgeCalculator} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/percentage-calculator" element={<ToolRoute page={PercentageCalculator} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/word-counter" element={<ToolRoute page={WordCounter} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/date-difference" element={<ToolRoute page={DateDifferenceCalculator} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/discount-calculator" element={<ToolRoute page={DiscountCalculator} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/case-converter" element={<ToolRoute page={CaseConverter} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/remove-extra-spaces" element={<ToolRoute page={RemoveExtraSpaces} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/random-number-generator" element={<ToolRoute page={RandomNumberGenerator} theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/random-name-picker" element={<ToolRoute page={RandomNamePicker} theme={theme} onToggleTheme={toggleTheme} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
