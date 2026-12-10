@@ -10,8 +10,14 @@ Tool routes:
 - `/tools/age-calculator`
 - `/tools/percentage-calculator`
 - `/tools/word-counter`
+- `/tools/date-difference`
+- `/tools/discount-calculator`
+- `/tools/case-converter`
+- `/tools/remove-extra-spaces`
+- `/tools/random-number-generator`
+- `/tools/random-name-picker`
 
-The timer tools and calculators run locally in the browser. Theme preference and Pomodoro session settings are stored in LocalStorage.
+All tools run locally in the browser. Theme preference and Pomodoro session settings are stored in LocalStorage.
 
 ## Run locally
 

@@ -84,3 +84,39 @@ export function calculateAge(dateOfBirth, today = new Date()) {
     totalDays,
   }
 }
+
+function normalizeCalendarDate(value, label) {
+  const date = typeof value === 'string' ? parseDateInput(value) : value
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+    throw new RangeError(`Choose a valid ${label} date.`)
+  }
+  return localCalendarDate(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+export function calculateDateDifference(startValue, endValue) {
+  let start = normalizeCalendarDate(startValue, 'start')
+  let end = normalizeCalendarDate(endValue, 'end')
+
+  if (utcDayNumber(start) > utcDayNumber(end)) [start, end] = [end, start]
+
+  let years = end.getFullYear() - start.getFullYear()
+  if (addCalendarYears(start, years) > end) years -= 1
+
+  const yearAnchor = addCalendarYears(start, years)
+  let months = 0
+  while (months < 11 && addCalendarMonths(yearAnchor, months + 1) <= end) {
+    months += 1
+  }
+
+  const monthAnchor = addCalendarMonths(yearAnchor, months)
+  const remainingDays = utcDayNumber(end) - utcDayNumber(monthAnchor)
+  const totalDays = utcDayNumber(end) - utcDayNumber(start)
+
+  return {
+    years,
+    months,
+    weeks: Math.floor(remainingDays / 7),
+    days: remainingDays % 7,
+    totalDays,
+  }
+}

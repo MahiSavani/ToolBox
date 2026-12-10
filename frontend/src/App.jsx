@@ -32,9 +32,15 @@ import {
 import { categories, tools } from './data/tools'
 import useThemePreference from './hooks/useThemePreference'
 import AgeCalculator from './tools/AgeCalculator'
+import CaseConverter from './tools/CaseConverter'
 import CountdownTimer from './tools/CountdownTimer'
+import DateDifferenceCalculator from './tools/DateDifferenceCalculator'
+import DiscountCalculator from './tools/DiscountCalculator'
 import PercentageCalculator from './tools/PercentageCalculator'
 import PomodoroTimer from './tools/PomodoroTimer'
+import RandomNamePicker from './tools/RandomNamePicker'
+import RandomNumberGenerator from './tools/RandomNumberGenerator'
+import RemoveExtraSpaces from './tools/RemoveExtraSpaces'
 import Stopwatch from './tools/Stopwatch'
 import WordCounter from './tools/WordCounter'
 import './App.css'
@@ -53,6 +59,7 @@ const iconMap = {
   Code2,
   BookOpen,
   Image,
+  Users,
 }
 
 const availableToolRoutes = {
@@ -62,6 +69,12 @@ const availableToolRoutes = {
   'age-calculator': '/tools/age-calculator',
   'percentage-calculator': '/tools/percentage-calculator',
   'word-counter': '/tools/word-counter',
+  'date-difference': '/tools/date-difference',
+  'discount-calculator': '/tools/discount-calculator',
+  'case-converter': '/tools/case-converter',
+  'remove-extra-spaces': '/tools/remove-extra-spaces',
+  'random-number-generator': '/tools/random-number-generator',
+  'random-name-picker': '/tools/random-name-picker',
 }
 
 function ToolIcon({ name, size = 21 }) {
@@ -473,6 +486,12 @@ function App() {
         <Route path="/tools/age-calculator" element={<AgeCalculator theme={theme} onToggleTheme={toggleTheme} />} />
         <Route path="/tools/percentage-calculator" element={<PercentageCalculator theme={theme} onToggleTheme={toggleTheme} />} />
         <Route path="/tools/word-counter" element={<WordCounter theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/date-difference" element={<DateDifferenceCalculator theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/discount-calculator" element={<DiscountCalculator theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/case-converter" element={<CaseConverter theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/remove-extra-spaces" element={<RemoveExtraSpaces theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/random-number-generator" element={<RandomNumberGenerator theme={theme} onToggleTheme={toggleTheme} />} />
+        <Route path="/tools/random-name-picker" element={<RandomNamePicker theme={theme} onToggleTheme={toggleTheme} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
