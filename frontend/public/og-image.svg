@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="32" x2="1128" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBFAFF"/>
+      <stop offset="1" stop-color="#F0F5FF"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9478F2"/>
+      <stop offset="1" stop-color="#6F4DDE"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v630H0z"/>
+  <circle cx="1061" cy="142" r="220" fill="#E8E2FF" fill-opacity=".54"/>
+  <circle cx="1061" cy="142" r="144" stroke="#C9BDF8" stroke-opacity=".5"/>
+  <circle cx="1061" cy="142" r="188" stroke="#C9BDF8" stroke-opacity=".34"/>
+  <rect x="106" y="106" width="52" height="52" rx="16" fill="url(#mark)"/>
+  <path d="m133.9 117.1-13.2 18.3h9.9l-1.4 15.5 15.5-18.4h-10l-.8-15.4Z" fill="#fff"/>
+  <path d="m145.5 113 .9-2 .9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9Z" fill="#DCD3FF"/>
+  <text x="171" y="145" fill="#242235" font-family="Arial,sans-serif" font-size="35" font-weight="700" letter-spacing="-1.7">toolbox<tspan fill="#7654E8">.</tspan></text>
+  <text x="106" y="292" fill="#242235" font-family="Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-3">All your everyday tools.</text>
+  <text x="106" y="378" fill="#7654E8" font-family="Arial,sans-serif" font-size="74" font-weight="700" letter-spacing="-3.5">In one place.</text>
+  <text x="110" y="432" fill="#666477" font-family="Arial,sans-serif" font-size="23">Free, thoughtfully made tools for your everyday.</text>
+  <rect x="106" y="486" width="224" height="51" rx="14" fill="#7654E8"/>
+  <text x="133" y="518" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">No sign-up needed</text>
+  <rect x="876" y="344" width="214" height="162" rx="21" fill="#fff" stroke="#EEEDF3"/>
+  <rect x="902" y="370" width="46" height="46" rx="14" fill="#F0ECFF"/>
+  <path d="M917 393h16m-8-8v16" stroke="#775ADD" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="902" y="451" fill="#242235" font-family="Arial,sans-serif" font-size="17" font-weight="700">Your everyday tools</text>
+  <text x="902" y="479" fill="#9593A3" font-family="Arial,sans-serif" font-size="14">All in one place.</text>
+</svg>
