@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { RotateCcw, Sparkles, Trophy, Users } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 function getNameEntries(text) {
   return text.split(/\r?\n/u)
@@ -12,6 +13,7 @@ const faqs = [
   { question: 'How should I enter the names?', answer: 'Put one name on each line. Empty lines are ignored, and duplicate names are treated as separate entries.' },
   { question: 'Can I remove a picked winner from the list?', answer: 'Yes. After a winner is selected, choose Remove winner to remove that exact entry from the list.' },
   { question: 'Is the list uploaded or saved?', answer: 'No. Name selection happens in this browser, and the list is not uploaded or saved.' },
+  { question: 'Can the same name be selected more than once?', answer: 'Yes. Duplicate lines count as separate entries. Removing a winner removes only the selected line, so another duplicate can still be picked.' },
 ]
 
 export default function RandomNamePicker({ theme, onToggleTheme }) {
@@ -51,7 +53,8 @@ export default function RandomNamePicker({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Random Name Picker"
-      description="Choose a random winner from a list of names, then remove the selected entry or run another draw."
+      description="Add one name per line and draw a random entry from the list. Blank lines are ignored, duplicate entries remain eligible, and you can remove the selected line before making another pick."
+      seo={toolSeo['random-name-picker']}
       category="Random Tools"
       icon={Users}
       theme={theme}

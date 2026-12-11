@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Copy, Eraser, Type } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 function countCharacters(text) {
   if (typeof Intl.Segmenter === 'function') {
@@ -30,6 +31,7 @@ const faqs = [
   { question: 'How are words counted?', answer: 'Words are groups of letters or numbers. Apostrophes and hyphens inside a word are kept together, so “everyday-life” counts as one word.' },
   { question: 'How is reading time estimated?', answer: 'Reading time uses an average pace of 200 words per minute. Text shorter than a minute is shown as less than one minute.' },
   { question: 'Is my text saved or uploaded?', answer: 'No. The text is held only in this page’s memory and is not uploaded or saved to an account.' },
+  { question: 'Which text statistics are shown?', answer: 'The counter reports words, characters with and without whitespace, sentences, paragraphs, and an estimated reading time.' },
 ]
 
 export default function WordCounter({ theme, onToggleTheme }) {
@@ -54,7 +56,8 @@ export default function WordCounter({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Word Counter"
-      description="Count words, characters, sentences, and paragraphs as you write, with a quick reading-time estimate."
+      description="Type or paste text to see its word count update alongside character totals, sentence and paragraph counts, and an estimated reading time. The text statistics refresh as you edit, and the editor includes copy and clear controls."
+      seo={toolSeo['word-counter']}
       category="Text Tools"
       icon={Type}
       theme={theme}

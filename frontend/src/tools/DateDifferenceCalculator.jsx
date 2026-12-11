@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { CalendarDays, RotateCcw } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 import { calculateDateDifference } from '../utils/ageCalculator'
 
 const faqs = [
   { question: 'Does the result include the end date?', answer: 'The result measures elapsed time from the start date up to, but not including, the end date. Total days is the standard difference between the two calendar dates.' },
   { question: 'What if I enter the dates in reverse order?', answer: 'The calculator compares the two dates chronologically and returns the same non-negative duration either way.' },
   { question: 'Are months treated as a fixed number of days?', answer: 'No. Years and months use real calendar boundaries, including leap years and different month lengths. Weeks and days show the remaining portion after full years and months.' },
+  { question: 'What is the difference between the calendar breakdown and total days?', answer: 'The breakdown groups elapsed time into full calendar years and months, then remaining weeks and days. Total days is the complete elapsed-day count between the selected dates.' },
 ]
 
 export default function DateDifferenceCalculator({ theme, onToggleTheme }) {
@@ -42,8 +44,9 @@ export default function DateDifferenceCalculator({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Date Difference Calculator"
-      description="Compare two dates and see the elapsed time in calendar years, months, weeks, and days."
-      category="Calculator Tools"
+      description="Choose any two dates to compare their elapsed time. This calculator breaks the interval into completed calendar years and months, then remaining weeks and days, while also showing the total number of days."
+      seo={toolSeo['date-difference']}
+      category="Calculators"
       icon={CalendarDays}
       theme={theme}
       onToggleTheme={onToggleTheme}

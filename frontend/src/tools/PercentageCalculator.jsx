@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Calculator, RotateCcw } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 function formatNumber(value) {
   return new Intl.NumberFormat(undefined, { maximumSignificantDigits: 8 }).format(value)
@@ -88,14 +89,16 @@ const faqs = [
   { question: 'Can I enter decimal or negative values?', answer: 'Yes, the first two calculators accept finite decimal and negative values. Percentage change requires a positive starting value so increase and decrease have an unambiguous meaning.' },
   { question: 'What happens if I divide by zero?', answer: 'The calculator shows a validation message instead of returning an infinite or undefined percentage.' },
   { question: 'Are values rounded?', answer: 'Results are displayed with up to eight significant digits to keep them readable while retaining useful precision.' },
+  { question: 'Which percentage calculations are included?', answer: 'Use the three cards to find a percentage of a number, determine what percentage a part is of a whole, or calculate the percentage increase or decrease between two values.' },
 ]
 
 export default function PercentageCalculator({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Percentage Calculator"
-      description="Calculate a percentage of a number, compare a part with a whole, or find percentage increase and decrease."
-      category="Calculator Tools"
+      description="Choose the calculation that matches your question: find a percentage of a value, express one value as a percentage of another, or measure percentage change between a starting and new value. Each calculation has its own inputs and result."
+      seo={toolSeo['percentage-calculator']}
+      category="Calculators"
       icon={Calculator}
       theme={theme}
       onToggleTheme={onToggleTheme}

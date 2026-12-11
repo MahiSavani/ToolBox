@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Coffee, Pause, Play, RotateCcw, Timer } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 import useAccurateCountdown from '../hooks/useAccurateCountdown'
 import { formatCountdown } from '../utils/timeFormat'
 import { playTimerSound, prepareTimerSound } from '../utils/timerSound'
@@ -35,6 +36,7 @@ const faqs = [
   { question: 'How long are the Pomodoro sessions?', answer: 'A focus session is 25 minutes, a short break is 5 minutes, and a long break is 15 minutes.' },
   { question: 'Does the timer automatically start the next session?', answer: 'No. When a session ends, the timer plays a sound and waits for you to choose the next session and start it.' },
   { question: 'Will my session count stay after refreshing?', answer: 'Completed focus sessions and your selected session type are saved in this browser using LocalStorage.' },
+  { question: 'Can I change the focus or break durations?', answer: 'The focus and break lengths are fixed at 25, 5, and 15 minutes. You can use the separate countdown timer for a custom duration.' },
 ]
 
 export default function PomodoroTimer({ theme, onToggleTheme }) {
@@ -99,8 +101,9 @@ export default function PomodoroTimer({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Pomodoro Timer"
-      description="Give focused work and restorative breaks their own time with this simple Pomodoro timer."
-      category="Time Tools"
+      description="Structure a work session with a 25-minute focus timer and choose a 5-minute short break or 15-minute long break when it ends. The timer waits for you to start each next interval, while completed focus sessions are counted in this browser."
+      seo={toolSeo.pomodoro}
+      category="Time & Productivity"
       icon={Timer}
       theme={theme}
       onToggleTheme={onToggleTheme}

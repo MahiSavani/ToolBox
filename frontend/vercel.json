@@ -1,6 +1,73 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/tools",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/tools/countdown-timer",
+      "destination": "/tools/countdown-timer.html"
+    },
+    {
+      "source": "/tools/stopwatch",
+      "destination": "/tools/stopwatch.html"
+    },
+    {
+      "source": "/tools/pomodoro",
+      "destination": "/tools/pomodoro.html"
+    },
+    {
+      "source": "/tools/age-calculator",
+      "destination": "/tools/age-calculator.html"
+    },
+    {
+      "source": "/tools/percentage-calculator",
+      "destination": "/tools/percentage-calculator.html"
+    },
+    {
+      "source": "/tools/word-counter",
+      "destination": "/tools/word-counter.html"
+    },
+    {
+      "source": "/tools/date-difference",
+      "destination": "/tools/date-difference.html"
+    },
+    {
+      "source": "/tools/discount-calculator",
+      "destination": "/tools/discount-calculator.html"
+    },
+    {
+      "source": "/tools/case-converter",
+      "destination": "/tools/case-converter.html"
+    },
+    {
+      "source": "/tools/remove-extra-spaces",
+      "destination": "/tools/remove-extra-spaces.html"
+    },
+    {
+      "source": "/tools/random-number-generator",
+      "destination": "/tools/random-number-generator.html"
+    },
+    {
+      "source": "/tools/random-name-picker",
+      "destination": "/tools/random-name-picker.html"
+    },
     {
       "source": "/tools/:path*",
       "destination": "/index.html"

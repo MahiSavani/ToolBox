@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Copy, Eraser, Sparkles } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 function cleanText(text, options) {
   let cleaned = text.replace(/\r\n?/gu, '\n')
@@ -16,6 +17,7 @@ const faqs = [
   { question: 'What counts as an extra space?', answer: 'Repeated spaces and tabs on the same line are reduced to a single regular space when that option is enabled.' },
   { question: 'Are line breaks removed?', answer: 'No. Line breaks are preserved. Multiple consecutive blank lines are reduced to one blank line when that option is selected.' },
   { question: 'Can I choose which cleanup steps to apply?', answer: 'Yes. Turn each cleanup option on or off to control how the cleaned text is produced.' },
+  { question: 'Does the tool remove every space from the text?', answer: 'No. It reduces repeated spaces and tabs, trims leading or trailing whitespace, and can reduce duplicate blank lines according to the options you select.' },
 ]
 
 export default function RemoveExtraSpaces({ theme, onToggleTheme }) {
@@ -47,7 +49,8 @@ export default function RemoveExtraSpaces({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Remove Extra Spaces"
-      description="Tidy text by collapsing repeated spaces, trimming line edges, and reducing duplicate blank lines."
+      description="Paste text to create a cleaner version while preserving meaningful line breaks. You control whether repeated spaces and tabs are collapsed, line edges are trimmed, and runs of blank lines are reduced."
+      seo={toolSeo['remove-extra-spaces']}
       category="Text Tools"
       icon={Sparkles}
       theme={theme}

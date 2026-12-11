@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Maximize, Minimize, Pause, Play, RotateCcw, Volume2 } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 import useAccurateCountdown from '../hooks/useAccurateCountdown'
 import { formatCountdown } from '../utils/timeFormat'
 import { playTimerSound, prepareTimerSound } from '../utils/timerSound'
@@ -29,6 +30,7 @@ const faqs = [
   { question: 'Does the countdown keep accurate time in another tab?', answer: 'Yes. The display is recalculated from a target timestamp, so browser tab throttling will not make the countdown drift.' },
   { question: 'How does the sound alert work?', answer: 'The timer uses a short tone generated in your browser when the countdown ends. Start the timer after interacting with the page so your browser can enable audio.' },
   { question: 'Can I enter more than one hour?', answer: 'Yes. Enter up to 99 hours, with minutes and seconds from 0 to 59.' },
+  { question: 'Can I change the duration after starting?', answer: 'Pause the countdown first. The duration fields and quick presets are unavailable while the timer is running.' },
 ]
 
 export default function CountdownTimer({ theme, onToggleTheme }) {
@@ -103,8 +105,9 @@ export default function CountdownTimer({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Countdown Timer"
-      description="Set a duration, keep an eye on the clock, and get a sound alert when time is up."
-      category="Time Tools"
+      description="Set a custom duration or start from a quick minute preset, then pause or resume the countdown as needed. A browser-generated tone can alert you when time runs out, and full-screen mode keeps the clock prominent."
+      seo={toolSeo['countdown-timer']}
+      category="Time & Productivity"
       icon={Play}
       theme={theme}
       onToggleTheme={onToggleTheme}

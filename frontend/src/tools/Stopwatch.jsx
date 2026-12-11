@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Flag, Pause, Play, RotateCcw } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 import { formatStopwatch } from '../utils/timeFormat'
 
 const faqs = [
   { question: 'Does the stopwatch drift if I switch tabs?', answer: 'No. Elapsed time is calculated from the high-resolution browser clock, not by adding one second for each interval tick.' },
   { question: 'What does a lap record show?', answer: 'Each lap shows the total elapsed time at that lap and the split time since the previous lap.' },
   { question: 'Can I reset while it is running?', answer: 'Yes. Reset stops the stopwatch and clears both the elapsed time and lap history.' },
+  { question: 'Can I pause and continue the same timing session?', answer: 'Yes. Pause preserves the elapsed time, and Start becomes Resume so you can continue timing from where you stopped.' },
 ]
 
 export default function Stopwatch({ theme, onToggleTheme }) {
@@ -64,8 +66,9 @@ export default function Stopwatch({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Stopwatch"
-      description="Measure elapsed time with precise start, pause, reset, and lap controls."
-      category="Time Tools"
+      description="Measure elapsed time with start, pause, resume, and reset controls. While it runs, record laps to compare both each split interval and the total time at that point."
+      seo={toolSeo.stopwatch}
+      category="Time & Productivity"
       icon={Flag}
       theme={theme}
       onToggleTheme={onToggleTheme}

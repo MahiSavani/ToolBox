@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Calculator, RotateCcw } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 const formatAmount = (value) => new Intl.NumberFormat(undefined, {
   minimumFractionDigits: 2,
@@ -13,6 +14,7 @@ const faqs = [
   { question: 'Can I calculate a full 100% discount?', answer: 'Yes. A discount of 100% makes the final price zero. Discounts above 100% are rejected.' },
   { question: 'Which currency does the calculator use?', answer: 'No currency is assumed. Enter a price in your currency and read the results in that same currency.' },
   { question: 'Can I use decimal prices or percentages?', answer: 'Yes. Both fields accept decimal values, and amounts are displayed to two decimal places.' },
+  { question: 'Does the result include taxes or shipping?', answer: 'No. It calculates only the discount amount and discounted price from the price and percentage you enter.' },
 ]
 
 export default function DiscountCalculator({ theme, onToggleTheme }) {
@@ -63,8 +65,9 @@ export default function DiscountCalculator({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Discount Calculator"
-      description="Find the discount amount, final sale price, and savings for any price and percentage."
-      category="Calculator Tools"
+      description="Enter an original price and a discount percentage to see how much you save and the price after the reduction. The calculator does not assume a currency, so the results use the same currency as your input."
+      seo={toolSeo['discount-calculator']}
+      category="Calculators"
       icon={Calculator}
       theme={theme}
       onToggleTheme={onToggleTheme}

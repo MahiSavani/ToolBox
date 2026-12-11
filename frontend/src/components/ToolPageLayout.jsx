@@ -1,13 +1,12 @@
-import { ArrowLeft, ArrowRight, ChevronDown, Home, Mail, Moon, ShieldCheck, Sun, WandSparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, Home, Info, Mail, Moon, ShieldCheck, Sun, WandSparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageMetadata from './PageMetadata'
 import './ToolPages.css'
 
-const currentYear = new Date().getFullYear()
-
 export default function ToolPageLayout({
   title,
   description,
+  seo,
   category,
   icon: Icon,
   theme,
@@ -21,8 +20,8 @@ export default function ToolPageLayout({
   return (
     <div className="tool-site">
       <PageMetadata
-        title={`${title} | ToolBox - Free Online Tools`}
-        description={description}
+        title={seo.title}
+        description={seo.description}
         keywords={[title, `${title} online`, category, `${category.toLowerCase()} tools`]}
       />
       <header className="tool-header">
@@ -32,9 +31,10 @@ export default function ToolPageLayout({
             <span>toolbox<span className="brand-period">.</span></span>
           </Link>
           <nav className="tool-header-nav" aria-label="Tool navigation">
-            <Link to="/"><Home size={16} /> Home</Link>
-            <Link to="/#tools"><ArrowLeft size={15} /> Tools</Link>
-            <Link to="/#contact"><Mail size={15} /> Contact</Link>
+            <Link to="/"><Home size={16} /> Homepage</Link>
+            <Link to="/contact"><Mail size={15} /> Contact</Link>
+            <Link to="/about"><Info size={16} /> About</Link>
+            <Link to="/privacy-policy"><ShieldCheck size={16} /> Privacy Policy</Link>
             <button
               className="icon-button theme-toggle"
               type="button"
@@ -51,7 +51,7 @@ export default function ToolPageLayout({
       <main className="tool-page-main">
         <div className="tool-page-container">
           <nav className="tool-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link><span>/</span><Link to="/#tools">All tools</Link><span>/</span><span aria-current="page">{title}</span>
+            <Link to="/">Homepage</Link><span>/</span><span aria-current="page">{title}</span>
           </nav>
 
           <section className="tool-page-heading">
@@ -70,7 +70,7 @@ export default function ToolPageLayout({
 
           <div className="tool-info-grid">
             <section className="tool-info-card">
-              <h2>How to use this tool</h2>
+              <h2>How to Use</h2>
               <ol className="tool-instructions">
                 {instructions.map((instruction) => <li key={instruction}>{instruction}</li>)}
               </ol>
@@ -119,8 +119,9 @@ export default function ToolPageLayout({
       </main>
 
       <footer className="tool-page-footer">
-        <span>© {currentYear} ToolBox</span>
-        <Link to="/#contact">Contact</Link>
+        <span>© ToolBox</span>
+        <Link to="/contact">Contact</Link>
+        <Link to="/privacy-policy">Privacy Policy</Link>
         <span>Your everyday tools, all in one place.</span>
       </footer>
     </div>

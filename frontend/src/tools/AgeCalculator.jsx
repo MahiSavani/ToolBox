@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CalendarDays, RotateCcw } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 import { calculateAge, parseDateInput } from '../utils/ageCalculator'
 
 function localDateString(date) {
@@ -14,6 +15,7 @@ const faqs = [
   { question: 'How does the calculator handle leap-day birthdays?', answer: 'Calendar anniversaries are clamped to the last valid day of the month. That means February 29 is treated as February 28 in a non-leap year.' },
   { question: 'Are months calculated using a fixed number of days?', answer: 'No. The calculation uses real calendar month lengths, so February and 30- or 31-day months are handled individually.' },
   { question: 'Does the calculator send my birth date anywhere?', answer: 'No. The calculation runs locally in this browser; the date is not sent to a server.' },
+  { question: 'What does total months lived include?', answer: 'It combines each completed calendar year with the completed months since your most recent birthday. The remaining days are shown separately.' },
 ]
 
 export default function AgeCalculator({ theme, onToggleTheme }) {
@@ -50,8 +52,9 @@ export default function AgeCalculator({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Age Calculator"
-      description="Calculate your exact age in years, months, and days, along with total months and days lived."
-      category="Calculator Tools"
+      description="Enter a date of birth to see completed calendar years, months, and days up to today. The result also includes total months and days, so you can choose the level of detail that suits your calculation."
+      seo={toolSeo['age-calculator']}
+      category="Calculators"
       icon={CalendarDays}
       theme={theme}
       onToggleTheme={onToggleTheme}

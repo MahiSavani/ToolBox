@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Copy, Eraser, Type } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 const modes = [
   { id: 'upper', label: 'UPPERCASE' },
@@ -35,6 +36,7 @@ const faqs = [
   { question: 'Does the converter support non-English text?', answer: 'It uses the browser’s Unicode-aware casing rules, so letters from many writing systems are handled when the browser supports their case mappings.' },
   { question: 'How does title case work?', answer: 'The converter lowercases the text and capitalizes the first letter of each whitespace-separated word.' },
   { question: 'Is my text saved?', answer: 'No. Your text stays in this page and is not uploaded or stored.' },
+  { question: 'What changes in sentence case?', answer: 'The text is first lowercased, then the first letter at the start of the text and after sentence-ending punctuation followed by whitespace is capitalized.' },
 ]
 
 export default function CaseConverter({ theme, onToggleTheme }) {
@@ -60,7 +62,8 @@ export default function CaseConverter({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Case Converter"
-      description="Change text to uppercase, lowercase, title case, sentence case, or toggle the current letter casing."
+      description="Paste or type text and preview five casing styles: uppercase, lowercase, title case, sentence case, and toggled case. The result updates as you edit, and you can copy it without leaving the page."
+      seo={toolSeo['case-converter']}
       category="Text Tools"
       icon={Type}
       theme={theme}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Copy, RotateCcw, WandSparkles } from 'lucide-react'
 import ToolPageLayout from '../components/ToolPageLayout'
+import { toolSeo } from '../data/seoMetadata'
 
 const MAX_RESULTS = 1000
 
@@ -32,6 +33,7 @@ const faqs = [
   { question: 'Are the minimum and maximum included?', answer: 'Yes. Both endpoints are included in the range from which numbers are selected.' },
   { question: 'What happens if I request more unique numbers than the range contains?', answer: 'The generator shows an error and asks you to increase the range or reduce the number of results.' },
   { question: 'How many results can I generate at once?', answer: `You can generate between 1 and ${MAX_RESULTS} whole numbers in one batch.` },
+  { question: 'Can the generated numbers repeat?', answer: 'Yes, repeats are allowed by default. Select Avoid duplicate numbers to draw without repeats; the requested amount must then fit within the chosen range.' },
 ]
 
 export default function RandomNumberGenerator({ theme, onToggleTheme }) {
@@ -93,7 +95,8 @@ export default function RandomNumberGenerator({ theme, onToggleTheme }) {
   return (
     <ToolPageLayout
       title="Random Number Generator"
-      description="Generate one or many random whole numbers from a range, with an option to prevent duplicates."
+      description="Choose an inclusive minimum and maximum, then generate a batch of whole numbers from that range. Repeats are allowed by default; turn on duplicate prevention when each result should be unique."
+      seo={toolSeo['random-number-generator']}
       category="Random Tools"
       icon={WandSparkles}
       theme={theme}

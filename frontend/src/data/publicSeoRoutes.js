@@ -1,5 +1,8 @@
 export const publicSeoRoutes = [
   '/',
+  '/about',
+  '/contact',
+  '/privacy-policy',
   '/tools/countdown-timer',
   '/tools/stopwatch',
   '/tools/pomodoro',
